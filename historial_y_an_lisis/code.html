@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeBreath - Health History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pulse-soft {
+            animation: pulse-ring 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.05); }
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f3faff",
+                        "on-surface-variant": "#3e4946",
+                        "surface-container-high": "#d5ecf8",
+                        "on-primary-fixed-variant": "#005047",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "tertiary": "#465655",
+                        "primary": "#005e53",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#def0ef",
+                        "on-surface": "#071e27",
+                        "tertiary-fixed": "#d4e6e5",
+                        "on-tertiary-fixed": "#0e1e1e",
+                        "surface-tint": "#006b5e",
+                        "background": "#f3faff",
+                        "on-secondary-fixed": "#00201e",
+                        "surface-container": "#dbf1fe",
+                        "primary-container": "#00796b",
+                        "on-secondary-container": "#1d706a",
+                        "secondary": "#136964",
+                        "secondary-container": "#a4f0e9",
+                        "inverse-on-surface": "#dff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#6e7a76",
+                        "secondary-fixed": "#a4f0e9",
+                        "surface-container-low": "#e6f6ff",
+                        "outline-variant": "#bdc9c5",
+                        "primary-fixed-dim": "#7ad7c6",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#89d4cd",
+                        "on-secondary-fixed-variant": "#00504b",
+                        "on-primary-fixed": "#00201b",
+                        "primary-fixed": "#97f3e2",
+                        "inverse-surface": "#1e333c",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#cfe6f2",
+                        "on-background": "#071e27",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#b8cac9",
+                        "inverse-primary": "#7ad7c6",
+                        "tertiary-container": "#5d6e6e",
+                        "surface-container-highest": "#cfe6f2",
+                        "on-tertiary-fixed-variant": "#3a4a49",
+                        "surface-dim": "#c7dde9",
+                        "surface-bright": "#f3faff",
+                        "on-primary-container": "#a1feec"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-xl-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen font-body-md flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 bg-surface-container-low dark:bg-surface-container-lowest shadow-sm z-50 sticky">
+<div class="flex items-center justify-between px-container-margin py-xs w-full">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="spa">spa</span>
+<h1 class="font-headline-md-mobile text-headline-md-mobile font-bold text-primary dark:text-primary-fixed-dim">SafeBreath</h1>
+</div>
+<button class="active:scale-95 transition-transform hover:bg-primary-container/20 p-2 rounded-full">
+<span class="material-symbols-outlined text-primary" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<main class="flex-1 px-container-margin py-lg pb-32">
+<!-- Page Title -->
+<section class="mb-xl">
+<h2 class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface mb-xs">Panic Attack Analysis</h2>
+<p class="font-body-md text-on-surface-variant">Reviewing your patterns to find peace and clarity.</p>
+</section>
+<!-- Weekly Summary Hero Chart -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-sm mb-xl border border-outline-variant/10">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Weekly Heart Rate Trend</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Avg. 72 BPM</h3>
+</div>
+<div class="flex items-center gap-xs text-primary font-label-md">
+<span class="material-symbols-outlined text-[16px]" data-icon="calendar_today">calendar_today</span>
+<span>Oct 14 - Oct 20</span>
+</div>
+</div>
+<!-- Custom Data Visualization Canvas -->
+<div class="relative h-48 w-full mt-4 flex items-end justify-between px-xs">
+<div class="absolute inset-0 flex flex-col justify-between py-2 pointer-events-none">
+<div class="border-t border-outline-variant/20 w-full"></div>
+<div class="border-t border-outline-variant/20 w-full"></div>
+<div class="border-t border-outline-variant/20 w-full"></div>
+<div class="border-t border-primary/20 w-full border-dashed"></div>
+</div>
+<!-- Bars representing daily variance with spike indicators -->
+<div class="group relative flex flex-col items-center justify-end w-8 h-full">
+<div class="w-2 bg-primary-container rounded-t-full h-[60%]"></div>
+<span class="mt-xs font-label-sm text-on-surface-variant">Mon</span>
+</div>
+<div class="group relative flex flex-col items-center justify-end w-8 h-full">
+<div class="absolute bottom-[85%] mb-2">
+<span class="material-symbols-outlined text-error pulse-soft" data-icon="warning" style="font-size: 18px;">warning</span>
+</div>
+<div class="w-2 bg-error rounded-t-full h-[80%]"></div>
+<span class="mt-xs font-label-sm text-on-surface-variant">Tue</span>
+</div>
+<div class="group relative flex flex-col items-center justify-end w-8 h-full">
+<div class="w-2 bg-primary-container rounded-t-full h-[55%]"></div>
+<span class="mt-xs font-label-sm text-on-surface-variant">Wed</span>
+</div>
+<div class="group relative flex flex-col items-center justify-end w-8 h-full">
+<div class="w-2 bg-primary-container rounded-t-full h-[65%]"></div>
+<span class="mt-xs font-label-sm text-on-surface-variant">Thu</span>
+</div>
+<div class="group relative flex flex-col items-center justify-end w-8 h-full">
+<div class="absolute bottom-[92%] mb-2">
+<span class="material-symbols-outlined text-error pulse-soft" data-icon="warning" style="font-size: 18px;">warning</span>
+</div>
+<div class="w-2 bg-error rounded-t-full h-[90%]"></div>
+<span class="mt-xs font-label-sm text-on-surface-variant">Fri</span>
+</div>
+<div class="group relative flex flex-col items-center justify-end w-8 h-full">
+<div class="w-2 bg-primary-container rounded-t-full h-[45%]"></div>
+<span class="mt-xs font-label-sm text-on-surface-variant">Sat</span>
+</div>
+<div class="group relative flex flex-col items-center justify-end w-8 h-full">
+<div class="w-2 bg-primary-container rounded-t-full h-[50%]"></div>
+<span class="mt-xs font-label-sm text-on-surface-variant">Sun</span>
+</div>
+</div>
+</section>
+<!-- Insights Bento Grid -->
+<div class="bento-grid mb-xl">
+<div class="md:col-span-2 bg-secondary-container p-lg rounded-xl flex flex-col justify-between min-h-[140px]">
+<div class="flex justify-between items-start">
+<h4 class="font-headline-md text-on-secondary-container">Weekly Spikes</h4>
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="insights">insights</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-[42px] font-bold text-on-secondary-fixed">2</span>
+<span class="font-body-md text-on-secondary-container opacity-80">Detected episodes</span>
+</div>
+</div>
+<div class="md:col-span-2 bg-surface-container-highest p-lg rounded-xl flex flex-col justify-between min-h-[140px] border border-outline-variant/20">
+<div class="flex justify-between items-start">
+<h4 class="font-headline-md text-on-surface">Avg. Resolution</h4>
+<span class="material-symbols-outlined text-primary" data-icon="timer">timer</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-[42px] font-bold text-on-surface">12</span>
+<span class="font-body-md text-on-surface-variant">Minutes to calm</span>
+</div>
+</div>
+</div>
+<!-- History List -->
+<section>
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-lg text-on-surface">Detailed Episodes</h3>
+<button class="font-label-md text-primary bg-primary-container/10 px-md py-2 rounded-full hover:bg-primary-container/20 transition-colors">
+                    Filter Logs
+                </button>
+</div>
+<div class="space-y-md">
+<!-- Episode 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border-l-4 border-error flex flex-col md:flex-row md:items-center gap-md">
+<div class="flex-shrink-0 bg-error-container text-on-error-container w-12 h-12 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h5 class="font-headline-md text-headline-md text-on-surface">Friday Afternoon Spike</h5>
+<span class="font-label-sm text-on-surface-variant">Oct 18, 2:45 PM</span>
+</div>
+<p class="font-body-md text-on-surface-variant line-clamp-1 mb-2">Duration: 14 mins • Peak BPM: 142 • Notes: Occurred during team meeting...</p>
+<div class="flex gap-xs">
+<span class="bg-surface-container-high px-xs py-1 rounded-full text-label-sm text-primary">Work Trigger</span>
+<span class="bg-surface-container-high px-xs py-1 rounded-full text-label-sm text-primary">High BPM</span>
+</div>
+</div>
+<button class="self-end md:self-center p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Episode 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-md shadow-sm border-l-4 border-error flex flex-col md:flex-row md:items-center gap-md">
+<div class="flex-shrink-0 bg-error-container text-on-error-container w-12 h-12 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h5 class="font-headline-md text-headline-md text-on-surface">Tuesday Evening Incident</h5>
+<span class="font-label-sm text-on-surface-variant">Oct 15, 8:12 PM</span>
+</div>
+<p class="font-body-md text-on-surface-variant line-clamp-1 mb-2">Duration: 10 mins • Peak BPM: 135 • Notes: While driving home, felt short of breath...</p>
+<div class="flex gap-xs">
+<span class="bg-surface-container-high px-xs py-1 rounded-full text-label-sm text-primary">Commute</span>
+<span class="bg-surface-container-high px-xs py-1 rounded-full text-label-sm text-primary">Physical</span>
+</div>
+</div>
+<button class="self-end md:self-center p-2 rounded-full hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+<!-- Empty State/Placeholder for archived -->
+<div class="py-xl flex flex-col items-center justify-center text-center opacity-60">
+<span class="material-symbols-outlined text-[48px] text-outline mb-xs" data-icon="history_toggle_off">history_toggle_off</span>
+<p class="font-label-md text-on-surface-variant">End of recent history</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs pb-xs pt-xs bg-surface dark:bg-surface-dim shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home">emergency_home</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm">Contacts</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">History</span>
+</a>
+</nav>
+<script>
+        // Simple Micro-interaction: Hover effects on history cards
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'transform 0.2s ease-out';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Simulating some dynamic data updates
+        setInterval(() => {
+            const warningIcons = document.querySelectorAll('[data-icon="warning"]');
+            warningIcons.forEach(icon => {
+                icon.style.opacity = Math.random() > 0.5 ? '1' : '0.7';
+            });
+        }, 1500);
+    </script>
+</body></html>

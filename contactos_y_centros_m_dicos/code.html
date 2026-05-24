@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeBreath - Emergency Support</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f3faff",
+                        "on-surface-variant": "#3e4946",
+                        "surface-container-high": "#d5ecf8",
+                        "on-primary-fixed-variant": "#005047",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "tertiary": "#465655",
+                        "primary": "#005e53",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#def0ef",
+                        "on-surface": "#071e27",
+                        "tertiary-fixed": "#d4e6e5",
+                        "on-tertiary-fixed": "#0e1e1e",
+                        "surface-tint": "#006b5e",
+                        "background": "#f3faff",
+                        "on-secondary-fixed": "#00201e",
+                        "surface-container": "#dbf1fe",
+                        "primary-container": "#00796b",
+                        "on-secondary-container": "#1d706a",
+                        "secondary": "#136964",
+                        "secondary-container": "#a4f0e9",
+                        "inverse-on-surface": "#dff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#6e7a76",
+                        "secondary-fixed": "#a4f0e9",
+                        "surface-container-low": "#e6f6ff",
+                        "outline-variant": "#bdc9c5",
+                        "primary-fixed-dim": "#7ad7c6",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#89d4cd",
+                        "on-secondary-fixed-variant": "#00504b",
+                        "on-primary-fixed": "#00201b",
+                        "primary-fixed": "#97f3e2",
+                        "inverse-surface": "#1e333c",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#cfe6f2",
+                        "on-background": "#071e27",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#b8cac9",
+                        "inverse-primary": "#7ad7c6",
+                        "tertiary-container": "#5d6e6e",
+                        "surface-container-highest": "#cfe6f2",
+                        "on-tertiary-fixed-variant": "#3a4a49",
+                        "surface-dim": "#c7dde9",
+                        "surface-bright": "#f3faff",
+                        "on-primary-container": "#a1feec"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "container-margin": "20px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-xl-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-xl-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3faff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .emergency-btn-pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(186, 26, 26, 0); } 100% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); } }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- Top AppBar -->
+<header class="bg-surface-container-low dark:bg-surface-container-lowest shadow-sm w-full top-0 sticky z-50">
+<div class="flex items-center justify-between px-container-margin py-xs w-full">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="spa">spa</span>
+<h1 class="font-headline-md-mobile text-headline-md-mobile font-bold text-primary dark:text-primary-fixed-dim">SafeBreath</h1>
+</div>
+<button class="active:scale-95 transition-transform text-primary">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<main class="px-container-margin py-lg space-y-xl max-w-4xl mx-auto">
+<!-- Hero Section / Search -->
+<section class="space-y-md">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Support Network</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your emergency circle and nearest care points.</p>
+</div>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-xl font-label-md flex items-center gap-xs shadow-sm hover:brightness-110 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+                    Add New
+                </button>
+</div>
+<!-- Quick Action Card -->
+<div class="bg-error-container text-on-error-container p-lg rounded-xl flex items-center justify-between shadow-sm border border-error/10">
+<div class="flex items-center gap-lg">
+<div class="bg-error text-on-error p-md rounded-full emergency-btn-pulse">
+<span class="material-symbols-outlined text-3xl" data-icon="emergency" data-weight="fill" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</div>
+<div>
+<p class="font-headline-md-mobile text-headline-md-mobile font-bold">Emergency SOS</p>
+<p class="font-label-sm">Broadcast alert to all contacts &amp; nearby services</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-3xl" data-icon="chevron_right">chevron_right</span>
+</div>
+</section>
+<!-- Bento Grid: Trusted Contacts -->
+<section class="space-y-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary" data-icon="group">group</span>
+<h3 class="font-headline-md text-headline-md">Trusted Contacts</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Contact 1 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-outline-variant/30 flex items-center justify-between hover:border-primary transition-colors">
+<div class="flex items-center gap-md">
+<img alt="Profile" class="w-14 h-14 rounded-full object-cover" data-alt="Close-up studio portrait of a middle-aged woman with a friendly, supportive expression. She has warm, professional lighting illuminating her face against a soft, clean, minimalist clinical background. The image has high clarity and a modern, health-focused aesthetic with soft teals and white tones in the environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJYqWRx4caBfDGqcM6YG3Vwca3Og3hHO1aiOtE4o1Ny9P1W78YAOFaIU_Q02vx93ukZVFWWO_JzzGMXDD-dtSThYrWuHtWAjk4r1l34ffX8F2ZSu3CER6JgCuAxFen_YIh_-VP92qy55G0HZSy3pWDNZl6E4XckjFKl6WDORR0spEmJdh90LCkCtU63w-MKdaQlUj3i8HmKnurrVYzjnw20hikQxLawE6Anz0i4-_MP4CrfSlTNNF1bi1EOF2Omm05em9FG-Gyjq25"/>
+<div>
+<p class="font-headline-md-mobile text-headline-md-mobile">Sarah Jenkins</p>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider">Primary Contact</p>
+<p class="font-body-md text-on-surface-variant">+1 (555) 012-3456</p>
+</div>
+</div>
+<div class="flex gap-xs">
+<button class="bg-secondary-container text-on-secondary-container p-sm rounded-full active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="call" data-weight="fill" style="font-variation-settings: 'FILL' 1;">call</span>
+</button>
+</div>
+</div>
+<!-- Contact 2 -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-outline-variant/30 flex items-center justify-between hover:border-primary transition-colors">
+<div class="flex items-center gap-md">
+<img alt="Profile" class="w-14 h-14 rounded-full object-cover" data-alt="A portrait of a young adult male with glasses, looking approachable and reliable. The background is a blurred, bright office setting with hints of greenery, reflecting a professional yet calming atmosphere. The lighting is natural and soft, aligning with a therapeutic, minimalist UI design and a teal color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjlT34ZgBq-57KkWnrLZsBMkQpijF9fv3BK_6OQDK46_mb2VuyOpp5fM014lHiGVuwQuvFhApkKFAv1nb2njg-CUZKLvGqEqQjY5kW3RwBZfpqr4gMrGRl5ENFdetN8B6XsKvr0BLoANVdEC0bAnd3LM8RrOeq6s_8XSxSRmxmx5YXleX-cD6U_U7z4zetHYuntLmjw2N3uvn9b2ycBE360kf_SPA1rCMbg3gDGwxQVvY19_cLEyprwfYKwV5Gau9kSfLo0Ve_StdH"/>
+<div>
+<p class="font-headline-md-mobile text-headline-md-mobile">Dr. David Chen</p>
+<p class="font-label-sm text-on-surface-variant uppercase tracking-wider">Pulmonologist</p>
+<p class="font-body-md text-on-surface-variant">+1 (555) 987-6543</p>
+</div>
+</div>
+<div class="flex gap-xs">
+<button class="bg-secondary-container text-on-secondary-container p-sm rounded-full active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="medical_services" data-weight="fill" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Medical Centers Section -->
+<section class="space-y-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary" data-icon="local_hospital">local_hospital</span>
+<h3 class="font-headline-md text-headline-md">Nearby Medical Centers</h3>
+</div>
+<div class="space-y-md">
+<!-- Facility 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-outline-variant/30 group">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-1/3 relative h-32 md:h-auto">
+<img alt="Hospital" class="w-full h-full object-cover" data-alt="A wide shot of a modern, state-of-the-art medical center building at dusk. The architecture features clean lines, expansive glass walls, and warm internal lighting that glows invitingly. The surrounding environment is neatly landscaped with manicured lawns and soft street lamps, creating a feeling of safety, high-tech care, and professional reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeNCN39ZQhycsCgSGL2x0N00p4yYNjKnu3vOQfen2gXHYV9LBMXxKZOQWGTBKR4tPxiefmb_n7twMcuBBloasBp0cr2LUBaHjRqIATa8rGtSKqtCXNvZmdhAgFxlR50TiC0IyvPC9PD3-IGlyK-Wzy6F8V1_tAw_wxNau6Epr9FHLsw1sCG-zIrc0PB48CfiKh8qzYCGPjI-YGJ4BOGbXoe_Xc9IiWxKkmjULn2BGo_e3xGjgNLeNDRuLnm7rj5l1Zi64SmFhp247n"/>
+<div class="absolute top-xs left-xs bg-primary text-on-primary px-xs py-1 rounded text-[10px] font-bold">0.8 MILES</div>
+</div>
+<div class="p-md flex-1 flex justify-between items-center">
+<div>
+<h4 class="font-headline-md-mobile text-headline-md-mobile">St. Mary's General Hospital</h4>
+<p class="font-body-md text-on-surface-variant">1200 Medical Plaza, Health Heights</p>
+<div class="flex items-center gap-xs mt-xs text-secondary font-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="nest_clock_farsight_analog">nest_clock_farsight_analog</span>
+<span>24/7 ER Available</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-lg font-label-md flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="directions">directions</span>
+                                    Route
+                                </button>
+<button class="text-primary font-label-md py-sm">View Details</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Facility 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(0,0,0,0.04)] border border-outline-variant/30 group">
+<div class="flex flex-col md:flex-row">
+<div class="md:w-1/3 relative h-32 md:h-auto">
+<img alt="Clinic" class="w-full h-full object-cover" data-alt="An interior shot of a contemporary healthcare clinic's waiting area. The space is bright and airy with floor-to-ceiling windows, comfortable ergonomic seating in shades of teal and grey, and minimalist decor. The atmosphere is serene and professional, designed to reduce patient anxiety through therapeutic design and generous light-filled spaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3h09-1D8RpMJimzyj-MiGmroEuMvxDmZr52A-kqSrH836vngmuXVvN9ZXoJYytzjktIg9g2e6SMjvXzyQYZ7Tl6n1BLJ_A8BOiwe6IbiYlju1pPG4c7G8uRbmRLJDT67bG2jbBnPm2x47hA-rZz-6fA98tPrS-C86dQ2-2Mvc4kEFO64IAbcr82mHB8X79vFYlmxbVmZwEnCOLlE2XumvGZXUioO2prZBAbG7Jx3Qp2IKtA6o4REMOyGVCqFM_nq65TY_73tChZGr"/>
+<div class="absolute top-xs left-xs bg-primary text-on-primary px-xs py-1 rounded text-[10px] font-bold">2.4 MILES</div>
+</div>
+<div class="p-md flex-1 flex justify-between items-center">
+<div>
+<h4 class="font-headline-md-mobile text-headline-md-mobile">Breath-Easy Specialty Clinic</h4>
+<p class="font-body-md text-on-surface-variant">450 Wellness Way, Suite 200</p>
+<div class="flex items-center gap-xs mt-xs text-on-surface-variant font-label-sm">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+<span>Closes at 8:00 PM</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<button class="bg-primary-container text-on-primary-container px-lg py-sm rounded-lg font-label-md flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-sm" data-icon="directions">directions</span>
+                                    Route
+                                </button>
+<button class="text-primary font-label-md py-sm">View Details</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Map Placeholder Card -->
+<section class="space-y-md">
+<h3 class="font-headline-md text-headline-md">Live Network View</h3>
+<div class="bg-surface-container h-64 rounded-2xl relative overflow-hidden group shadow-lg">
+<img alt="Map" class="w-full h-full object-cover opacity-80" data-alt="A stylized digital map view showing a urban city layout with soft, muted tones of teal and blue. Several medical icon markers and contact icons are placed strategically across the grid, indicating their proximity. The design is clean, minimalist, and focuses on high readability, avoiding clutter to maintain a therapeutic and calm user experience." data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFnwVDW_lLI8VgyRRP7ihVxkGxM3ZQxAellocVMyjGfy8LsSjE4FlUkmwR0bjZGxqp1O6IwprM2BYYzfxalGaBT2vieqfcDFlMd-YLMYGMejwV59vBboQdQiLNiYzaplelSrcm8Z_hUz0xM4nA6Q51-axkcYdf6JyjLNIYoE2ug7JVQrlVUCqDue5IR7aTAB3_iIXgk0_velxpQW6RQ5234_yZP_5gFfbh6CCn1A7-68m_JeUPwsaUX6kvY5jxYuO5N5rO5mw7R-dl"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+<div class="absolute bottom-md left-md flex items-center gap-sm">
+<div class="bg-surface-container-lowest p-sm rounded-lg shadow-md border border-outline-variant/30 flex items-center gap-xs">
+<div class="w-3 h-3 bg-primary rounded-full animate-pulse"></div>
+<span class="font-label-md">You are here</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface dark:bg-surface-dim shadow-lg rounded-t-xl px-xs pb-xs pt-xs flex justify-around items-center">
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<!-- Alerts -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home">emergency_home</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</a>
+<!-- Contacts (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group" data-weight="fill" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-label-sm text-label-sm">Contacts</span>
+</a>
+<!-- History -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">History</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Scale effect on cards
+        document.querySelectorAll('.bg-surface-container-lowest').forEach(card => {
+            card.addEventListener('mousedown', () => card.style.transform = 'scale(0.98)');
+            card.addEventListener('mouseup', () => card.style.transform = 'scale(1)');
+            card.addEventListener('mouseleave', () => card.style.transform = 'scale(1)');
+        });
+    </script>
+</body></html>

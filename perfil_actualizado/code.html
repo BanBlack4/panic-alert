@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input:focus {
+            outline: none;
+        }
+        .slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #00796b;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 121, 107, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed": "#0e1e1e",
+                    "secondary": "#136964",
+                    "on-tertiary-fixed-variant": "#3a4a49",
+                    "surface-tint": "#006b5e",
+                    "surface-container-high": "#d5ecf8",
+                    "surface-bright": "#f3faff",
+                    "primary-fixed": "#97f3e2",
+                    "on-secondary-fixed": "#00201e",
+                    "on-secondary-container": "#1d706a",
+                    "surface-container": "#dbf1fe",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed-dim": "#b8cac9",
+                    "on-surface": "#071e27",
+                    "error-container": "#ffdad6",
+                    "on-error": "#ffffff",
+                    "outline": "#6e7a76",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#1e333c",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#d4e6e5",
+                    "inverse-on-surface": "#dff4ff",
+                    "primary-fixed-dim": "#7ad7c6",
+                    "primary-container": "#00796b",
+                    "surface-variant": "#cfe6f2",
+                    "outline-variant": "#bdc9c5",
+                    "on-secondary-fixed-variant": "#00504b",
+                    "on-primary-fixed-variant": "#005047",
+                    "background": "#f3faff",
+                    "on-primary-container": "#a1feec",
+                    "secondary-fixed": "#a4f0e9",
+                    "inverse-primary": "#7ad7c6",
+                    "surface-container-highest": "#cfe6f2",
+                    "surface-container-low": "#e6f6ff",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#c7dde9",
+                    "secondary-fixed-dim": "#89d4cd",
+                    "on-tertiary-container": "#def0ef",
+                    "primary": "#005e53",
+                    "tertiary": "#465655",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#00201b",
+                    "surface": "#f3faff",
+                    "on-surface-variant": "#3e4946",
+                    "tertiary-container": "#5d6e6e",
+                    "secondary-container": "#a4f0e9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "12px",
+                    "gutter": "16px",
+                    "lg": "24px",
+                    "xl": "32px",
+                    "md": "16px",
+                    "xs": "8px",
+                    "container-margin": "20px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-xl-mobile": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-xl-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface-container-low w-full top-0 shadow-sm flex items-center justify-between px-container-margin py-xs z-50 sticky">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="spa">spa</span>
+<h1 class="font-headline-md-mobile text-headline-md-mobile font-bold text-primary">SafeBreath</h1>
+</div>
+<div class="flex items-center gap-xs">
+<button class="active:scale-95 transition-transform p-xs rounded-full hover:bg-primary-container/20">
+<span class="material-symbols-outlined text-primary" data-icon="account_circle" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</button>
+</div>
+</header>
+<main class="px-container-margin pt-lg space-y-xl">
+<!-- Hero Section -->
+<section class="space-y-xs">
+<h2 class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface">Perfil de Salud</h2>
+<p class="text-on-surface-variant font-body-md">Personaliza tu experiencia para una detección más precisa.</p>
+</section>
+<!-- Personal Data Bento Grid -->
+<section class="grid grid-cols-2 gap-md">
+<div class="col-span-1 bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Edad</label>
+<div class="flex items-center border-b border-outline-variant focus-within:border-primary transition-colors pb-base">
+<input class="bg-transparent w-full text-headline-md font-headline-md text-on-surface focus:outline-none" placeholder="28" type="number"/>
+<span class="text-on-surface-variant font-label-sm">Años</span>
+</div>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Género</label>
+<select class="bg-transparent w-full text-headline-md font-headline-md text-on-surface border-none p-0 focus:ring-0 appearance-none cursor-pointer">
+<option>Hombre</option>
+<option>Mujer</option>
+<option>No binario</option>
+<option>Otro</option>
+</select>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Peso</label>
+<div class="flex items-center border-b border-outline-variant focus-within:border-primary transition-colors pb-base">
+<input class="bg-transparent w-full text-headline-md font-headline-md text-on-surface focus:outline-none" placeholder="70" type="number"/>
+<span class="text-on-surface-variant font-label-sm">kg</span>
+</div>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] space-y-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Altura</label>
+<div class="flex items-center border-b border-outline-variant focus-within:border-primary transition-colors pb-base">
+<input class="bg-transparent w-full text-headline-md font-headline-md text-on-surface focus:outline-none" placeholder="175" type="number"/>
+<span class="text-on-surface-variant font-label-sm">cm</span>
+</div>
+</div>
+</section>
+<!-- Medical Conditions (Multi-select Chips) -->
+<section class="space-y-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Condiciones Médicas</h3>
+<div class="flex flex-wrap gap-sm">
+<button class="px-md py-xs rounded-full border border-primary bg-secondary-container text-on-secondary-container font-label-md flex items-center gap-xs transition-all active:scale-95 shadow-sm" onclick="toggleChip(this)">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                Asma
+            </button>
+<button class="px-md py-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md flex items-center gap-xs transition-all active:scale-95" onclick="toggleChip(this)">
+                Hipertensión
+            </button>
+<button class="px-md py-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md flex items-center gap-xs transition-all active:scale-95" onclick="toggleChip(this)">
+                Ansiedad
+            </button>
+<button class="px-md py-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md flex items-center gap-xs transition-all active:scale-95" onclick="toggleChip(this)">
+                EPOC
+            </button>
+<button class="px-md py-xs rounded-full border border-outline-variant bg-surface-container-low text-on-surface-variant font-label-md flex items-center gap-xs transition-all active:scale-95" onclick="toggleChip(this)">
+                Alergias
+            </button>
+</div>
+</section>
+<!-- Calibración Card -->
+<section class="bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_20px_rgba(0,0,0,0.04)] space-y-lg border border-surface-variant">
+<div class="flex items-center gap-sm">
+<div class="p-xs bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Frecuencia en Reposo</h3>
+<p class="text-on-surface-variant font-label-md">Calibra la detección de anomalías.</p>
+</div>
+</div>
+<div class="space-y-md">
+<div class="flex justify-between items-end">
+<span class="text-primary font-headline-xl" id="heart-rate-val">68</span>
+<span class="text-on-surface-variant font-label-md mb-xs">BPM</span>
+</div>
+<input class="w-full h-2 bg-surface-variant rounded-full appearance-none slider-thumb cursor-pointer" max="120" min="40" oninput="document.getElementById('heart-rate-val').innerText = this.value" type="range" value="68"/>
+<div class="flex justify-between text-label-sm text-outline-variant">
+<span>40 BPM</span>
+<span>120 BPM</span>
+</div>
+</div>
+<div class="bg-tertiary-container/10 p-md rounded-lg flex gap-sm items-start">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="info">info</span>
+<p class="text-label-md text-on-secondary-container">Este valor ayuda a SafeBreath a distinguir entre actividad física y situaciones de estrés respiratorio.</p>
+</div>
+</section>
+<!-- Action Button -->
+<section class="pt-md">
+<button class="w-full bg-primary-container text-on-primary-container font-headline-md py-md rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition-all flex justify-center items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="save">save</span>
+            Guardar Cambios
+        </button>
+<p class="text-center text-label-sm text-outline-variant mt-md">Última actualización: hace 2 semanas</p>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs pb-xs pt-xs bg-surface dark:bg-surface-dim shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="emergency_home">emergency_home</span>
+<span class="font-label-sm text-label-sm">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-sm text-label-sm">Contacts</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-4 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">History</span>
+</a>
+</nav>
+<script>
+    function toggleChip(button) {
+        const isActive = button.classList.contains('bg-secondary-container');
+        if (isActive) {
+            // Deactivate
+            button.classList.remove('bg-secondary-container', 'text-on-secondary-container', 'border-primary');
+            button.classList.add('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+            const icon = button.querySelector('.material-symbols-outlined');
+            if (icon) icon.remove();
+        } else {
+            // Activate
+            button.classList.remove('bg-surface-container-low', 'text-on-surface-variant', 'border-outline-variant');
+            button.classList.add('bg-secondary-container', 'text-on-secondary-container', 'border-primary');
+            
+            const span = document.createElement('span');
+            span.className = 'material-symbols-outlined text-[18px]';
+            span.style.fontVariationSettings = "'FILL' 1";
+            span.textContent = 'check_circle';
+            button.prepend(span);
+        }
+    }
+</script>
+</body></html>
